@@ -1,209 +1,138 @@
-# ERP 物料管理系統
+# 家電 POS 收銀系統
 
-這是一個 ERP 風格的物料管理後台系統，整合 Vue 3 前端、Flask API 與 SQLite 資料庫。系統目前聚焦在登入驗證、物料主檔維護、庫存數量管理與物料異動紀錄。
+這是一套家電賣場使用的 POS 收銀系統原型，介面參考傳統門市收銀軟體的高資訊密度操作方式，並已中文化。
 
-## 功能特色
+目前版本以 Vue 3 前端為主，資料暫存在瀏覽器 `localStorage`，適合先測試收銀流程、商品掃碼、客戶帶入、結帳找零與報表畫面。
 
-- 使用者登入與 Token 驗證
-- 物料主檔查詢、新增、編輯與啟用狀態管理
-- 物料庫存入庫、出庫與調整
-- 物料異動紀錄查詢
-- ERP 後台風格的選單、查詢條件與資料表格
-- 前後端 API 串接與 SQLite 資料持久化
+## 主要功能
 
-## 技術架構
+- 銷售收據作業
+- 商品編號或條碼輸入
+- 30 筆測試商品資料
+- 30 筆測試客戶資料
+- 客戶編號快速帶入
+- 結帳付款視窗
+- 現金、刷卡、分期 App 金額輸入
+- 發票號碼記錄
+- 找零與差額即時計算
+- 銷售總表
+- 商品銷售排行
+- 付款報表
+- 庫存查詢報表
+- 客戶資料與消費報表
+- 報表 CSV 匯出
+- 商品與客戶測試 CSV 下載
 
-### 前端
+## 開發環境
 
-- Vue 3
-- TypeScript
-- Vite
-- Vue Router
-- Pinia
-- Element Plus
-- Axios
+建議環境：
 
-### 後端
+- Node.js 20 以上
+- npm
 
-- Python
-- Flask
-- Flask-CORS
-- SQLite
-
-## 專案結構
-
-```text
-erp-material-management/
-├─ backend/                # Flask API 與後端 SQLite 資料庫
-│  ├─ app.py
-│  ├─ .env.example
-│  └─ gateflow.db
-├─ src/                    # Vue 前端原始碼
-│  ├─ api/
-│  ├─ components/
-│  ├─ layout/
-│  ├─ router/
-│  └─ views/
-├─ .env                    # 前端本機 API 設定
-├─ package.json
-└─ vite.config.ts
-```
-
-## 環境需求
-
-- Node.js 18 或以上
-- npm 或 pnpm
-- Python 3.10 或以上
-
-## 快速開始
-
-### 1. 安裝前端套件
+安裝套件：
 
 ```bash
 npm install
 ```
 
-若團隊使用 pnpm，也可以改用：
-
-```bash
-pnpm install
-```
-
-### 2. 設定前端 API 位址
-
-確認專案根目錄的 `.env`：
-
-```env
-VITE_API_BASE=http://127.0.0.1:5000
-```
-
-### 3. 設定後端環境變數
-
-複製後端範例設定：
-
-```bash
-cd backend
-cp .env.example .env
-```
-
-Windows PowerShell 可使用：
-
-```powershell
-cd backend
-Copy-Item .env.example .env
-```
-
-接著編輯 `backend/.env`：
-
-```env
-DB_NAME=gateflow.db
-API_USERNAME=your-api-username
-API_PASSWORD=your-api-password
-AUTH_SECRET=replace-with-a-long-random-secret
-TOKEN_EXPIRES_SECONDS=28800
-```
-
-`API_USERNAME` 與 `API_PASSWORD` 用於前端登入驗證。
-
-### 4. 安裝後端套件
-
-```bash
-pip install flask flask-cors
-```
-
-### 5. 啟動後端
-
-請從 `backend` 目錄啟動，讓 SQLite 資料庫路徑固定在後端目錄下：
-
-```bash
-cd backend
-python app.py
-```
-
-後端預設啟動於：
-
-```text
-http://127.0.0.1:5000
-```
-
-### 6. 啟動前端
-
-另開一個終端機，回到專案根目錄後執行：
+啟動開發伺服器：
 
 ```bash
 npm run dev
 ```
 
-前端預設啟動於：
+預設網址：
 
 ```text
-http://localhost:5173
+http://127.0.0.1:5173/
 ```
 
-## 常用指令
+正式建置：
 
 ```bash
-# 啟動前端開發伺服器
-npm run dev
-
-# 建置前端
 npm run build
-
-# 預覽建置結果
-npm run preview
-
-# 啟動後端 API
-cd backend
-python app.py
 ```
 
-## 主要頁面
+## 測試資料
 
-- `/login`：登入頁
-- `/`：首頁
-- `/materials/list`：物料管理
-- `/member/list`：會員列表頁面
+商品 CSV：
 
-## 系統畫面
+```text
+public/sample-products.csv
+```
 
-### 物料查詢
+客戶 CSV：
 
-物料清單頁面提供關鍵字、狀態與類別查詢，並可直接進入編輯、庫存異動與停用/啟用操作。
+```text
+public/sample-customers.csv
+```
 
-<img src="docs/QueryPage.png" width="1000" alt="物料查詢頁面">
+瀏覽器下載路徑：
 
-### 物料主檔維護
+```text
+http://127.0.0.1:5173/sample-products.csv
+http://127.0.0.1:5173/sample-customers.csv
+```
 
-主檔維護畫面以 ERP 分頁方式整理一般資料、計劃、庫存、採購、成本與自訂欄位，方便學習材料主檔在 ERP 中的不同資料面向。
+可測試商品：
 
-<img src="docs/ModifyPage.png" width="1000" alt="物料主檔維護頁面">
+```text
+商品編號：P100001
+條碼：4710001000011
+```
 
-### 庫存異動
+可測試客戶：
 
-庫存異動畫面可針對材料進行入庫、出庫與調整，並記錄倉庫、參考單號與備註。
+```text
+客戶編號：C200001
+```
 
-<img src="docs/StockModify.png" width="700" alt="庫存異動畫面">
+## 操作流程
 
-## API 概覽
+1. 在「客戶編號」輸入 `C200001` 並按 Enter，帶入客戶資料。
+2. 在「商品代碼/條碼」輸入 `P100001` 或 `4710001000011` 並按 Enter。
+3. 調整商品數量、折扣或備註。
+4. 按 `結帳 (F7)`。
+5. 輸入現金、刷卡、分期 App 金額與發票號碼。
+6. 確認找零與差額。
+7. 按「確認結帳」後，資料會存入報表。
 
-| 方法 | 路徑 | 說明 |
-| --- | --- | --- |
-| `POST` | `/api/auth/login` | 使用者登入 |
-| `GET` | `/api/auth/me` | 取得目前登入者資訊 |
-| `GET` | `/api/materials` | 查詢物料清單 |
-| `POST` | `/api/materials` | 新增物料 |
-| `PUT` | `/api/materials/<material_id>` | 更新物料 |
-| `PATCH` | `/api/materials/<material_id>/status` | 更新物料啟用狀態 |
-| `GET` | `/api/material-transactions` | 查詢物料異動紀錄 |
-| `POST` | `/api/material-transactions` | 新增物料異動 |
+## 報表
 
-## 資料欄位文件
+左側選單或上方選單可切換：
 
-- [ERP 物料管理資料欄位文件](docs/material-data-dictionary.md)
+- 銷售報表
+- 庫存查詢
+- 客戶資料
 
-## 注意事項
+報表頁可使用：
 
-- `backend/.env` 內含登入帳密與簽章密鑰，正式環境請不要提交到版本控制。
-- `AUTH_SECRET` 在正式環境應改成長度足夠且不可猜測的隨機字串。
-- 後端啟動時會自動建立物料管理需要的 SQLite 資料表。
-- `dist/` 是前端建置輸出，開發時主要維護 `src/` 與 `backend/`。
+- 產生示範銷售資料
+- 清空銷售資料
+- 匯出目前報表 CSV
+- 關鍵字搜尋
+
+## 系統畫面截圖
+
+### 銷售收據
+
+![銷售收據](docs/screenshots/pos-sale.png)
+
+### 銷售報表
+
+![銷售報表](docs/screenshots/pos-reports.png)
+
+### 庫存查詢報表
+
+![庫存查詢報表](docs/screenshots/pos-stock.png)
+
+### 客戶資料報表
+
+![客戶資料報表](docs/screenshots/pos-customers.png)
+
+## 文件
+
+欄位說明：
+
+[docs/pos-field-dictionary.md](docs/pos-field-dictionary.md)

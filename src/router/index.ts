@@ -1,27 +1,10 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
-import MainLayout from "../layout/MainLayout.vue";
 
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
-    component: MainLayout,
-    children: [
-      {
-        path: "",
-        name: "Home",
-        component: () => import("../views/Home.vue"),
-      },
-      {
-        path: "member/list",
-        name: "MemberList",
-        component: () => import("../views/Member/List.vue"),
-      },
-      {
-        path: "materials/list",
-        name: "MaterialList",
-        component: () => import("../views/materials/List.vue"),
-      },
-    ],
+    name: "PosSale",
+    component: () => import("../views/PosSale.vue"),
   },
   {
     path: "/login",

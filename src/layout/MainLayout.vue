@@ -19,11 +19,6 @@
         <span>管理系統</span>
       </el-menu-item>
 
-      <el-sub-menu index="erp">
-        <template #title>ERP 管理</template>
-        <el-menu-item index="/materials/list"> 材料管理 </el-menu-item>
-      </el-sub-menu>
-
       <div class="flex-grow" />
 
       <div class="menu-right-items">
